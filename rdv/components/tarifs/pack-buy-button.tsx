@@ -11,6 +11,15 @@ import { externalServices } from "@/lib/data/external-services";
 
 const giftCardHref = externalServices.find((service) => service.key === "carte-cadeau")!.href;
 
+/** Entrée directe dans le parcours « Offrir » du site carte cadeau, Pack et montant déjà choisis. */
+function giftPackHref(pack: Pack): string {
+  const url = new URL("mode-de-livraison", giftCardHref);
+  url.searchParams.set("type", "pack");
+  url.searchParams.set("amount", String(getPackPrice(pack)));
+  url.searchParams.set("pack", pack.giftCardSlug);
+  return url.toString();
+}
+
 /** Buying a Pack here — outside the booking flow — is paid immediately to register it, unlike
  *  choosing one mid-booking (paid together with that booking's confirmation instead). Offering
  *  it to someone else happens on the gift card site (see lib/data/external-services.ts). */
@@ -37,7 +46,7 @@ export function PackBuyButton({ pack }: { pack: Pack }) {
           Acheter pour moi
         </Button>
         <Button
-          href={giftCardHref}
+          href={giftPackHref(pack)}
           external
           variant="outline"
           className="w-full justify-center border-transparent bg-transparent py-2 text-[14px] text-[var(--color-gray-500)] shadow-none hover:bg-[#f5f5f5] hover:text-[var(--color-gray-700)]"

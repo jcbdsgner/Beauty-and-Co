@@ -12,6 +12,8 @@ export type Pack = {
   durationMinutes: number;
   /** Ce que comprend la séance, dans l'ordre. */
   contents: string[];
+  /** Identifiant du Pack sur le site carte cadeau (paramètre `pack` de son parcours « Offrir »). */
+  giftCardSlug: string;
   /** Ids de BookingSubService (catégorie « packs-seances »), résolus dans bookingServices — une seule séance par Pack. */
   prestationIds: string[];
 };
@@ -30,6 +32,7 @@ export const packs: Pack[] = [
       "Sleepy Soin du visage",
       "Le tout en 90 minutes, dans notre salle de relaxation",
     ],
+    giftCardSlug: "all-inclusive-sleepy",
     prestationIds: ["pack-all-inclusive-sleepy-services"],
   },
   {
@@ -46,6 +49,7 @@ export const packs: Pack[] = [
       "Massage relaxant de 60 minutes",
       "Mini soin du visage de 50 minutes avec massage facial",
     ],
+    giftCardSlug: "magic-vip",
     prestationIds: ["pack-magic-vip-rituel-repair-and-reset"],
   },
   {
@@ -56,6 +60,7 @@ export const packs: Pack[] = [
     price: 90000,
     durationMinutes: 130,
     contents: ["Gommage au savon noir", "20 minutes de hammam", "Massage relaxant de 50 minutes"],
+    giftCardSlug: "pure-delice",
     prestationIds: ["pack-pure-delice"],
   },
   {
@@ -71,6 +76,7 @@ export const packs: Pack[] = [
       "Masque hydratant profond",
       "Rinçage à l'eau de rose et aux huiles aromatiques",
     ],
+    giftCardSlug: "head-spa",
     prestationIds: ["pack-sleepy-head-spa"],
   },
 ];
