@@ -24,7 +24,7 @@ function DownArrow({ className }: { className?: string }) {
 }
 
 // Pastille flottante de /abonnement : propose de descendre vers #packs, disparaît dès que la section est visible ou dépassée.
-// Faite pour ne pas passer inaperçue : aplat rose foncé, liseré blanc, glow, onde qui irradie et étiquette −20 %.
+// Faite pour ne pas passer inaperçue : aplat rose foncé, liseré blanc, glow, onde qui irradie.
 export function ScrollToPacksButton() {
   const [visible, setVisible] = useState(false);
 
@@ -47,7 +47,7 @@ export function ScrollToPacksButton() {
     <button
       type="button"
       onClick={scrollToPacks}
-      aria-label="Voir les packs, 20 % moins cher"
+      aria-label="Voir les packs"
       aria-hidden={!visible}
       tabIndex={visible ? 0 : -1}
       className={`fixed right-4 bottom-5 z-40 transition-[opacity,translate,scale] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--button-2-color)] motion-reduce:transition-none sm:right-8 sm:bottom-8 ${
@@ -59,7 +59,6 @@ export function ScrollToPacksButton() {
         className={`relative flex items-center gap-3 rounded-full ${ROSE_FILL} ${GLOW} py-3 pr-3 pl-6 text-[17px] font-[600] text-white transition-[scale,background-color] hover:scale-105 hover:bg-[#7d5354] sm:py-3.5 sm:text-[18px]`}
       >
         Voir les Packs
-        <span className="rounded-full bg-white px-2 py-0.5 text-[13px] font-bold text-[#8a5f60]">−20&nbsp;%</span>
         <span className="flex size-9 items-center justify-center rounded-full bg-white/25">
           <DownArrow className="size-5 motion-safe:animate-bounce" />
         </span>

@@ -48,7 +48,7 @@ export function PackBuyButton({ pack }: { pack: Pack }) {
       <PaymentMethodDialog
         open={paymentOpen}
         amountLabel={formatPrice(price)}
-        description={`Réglez le ${pack.label} (${formatPrice(price)}) pour l'ajouter à votre compte — vous le gardez et l'utilisez quand vous le souhaitez, lors d'un prochain rendez-vous.`}
+        description={`Réglez le pack ${pack.label} (${formatPrice(price)}) pour l'ajouter à votre compte — vous le gardez et l'utilisez quand vous le souhaitez, lors d'un prochain rendez-vous.`}
         onClose={() => setPaymentOpen(false)}
         onSelect={handleSelect}
       />

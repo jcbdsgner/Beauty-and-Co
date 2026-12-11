@@ -1,3 +1,5 @@
+import { toSentenceCase } from "@/lib/utils";
+
 export type BookingSubService = {
   id: string;
   /** Whether 2 practitioners can each work a distinct zone in parallel (halving duration) — a
@@ -14,7 +16,14 @@ export type BookingSubService = {
    *  (e.g. which braids for the child), each answer with its photo — defined in the back-office
    *  (`Prestation.questions`). */
   choiceQuestions?: PrestationChoiceQuestion[];
+  /** Affiche `label` tel quel au lieu de le passer en casse de phrase (noms de Packs : « Magic VIP », « Pure Délice »). */
+  keepLabelCase?: boolean;
 };
+
+/** Libellé affiché d'une prestation. */
+export function prestationLabel(sub: Pick<BookingSubService, "label" | "keepLabelCase">): string {
+  return sub.keepLabelCase ? sub.label : toSentenceCase(sub.label);
+}
 
 export type PrestationChoiceOption = { id: string; label: string; image?: string };
 export type PrestationChoiceQuestion = { id: string; label: string; options: PrestationChoiceOption[] };
@@ -37,6 +46,8 @@ export type BookingService = {
   /** Mandatory questions shown above the prestation list before a client can book this category. */
   requiredQuestions?: CategoryQuestion[];
   subServices: BookingSubService[];
+  /** Catégorie réservée aux Packs : jamais affichée comme tuile, ses prestations ne se choisissent que via un Pack (lib/data/packs). */
+  packOnly?: boolean;
 };
 
 export const bookingServices: BookingService[] = [
@@ -1109,6 +1120,52 @@ export const bookingServices: BookingService[] = [
         duration: "35 min",
         durationMinutes: 35,
         price: 15000,
+      },
+    ],
+  },
+  {
+    id: "packs-seances",
+    label: "PACKS",
+    image: "/images/packs/all-inclusive-sleepy-poster.jpg",
+    spotsLeft: 4,
+    duration: "1h10 – 3h10",
+    packOnly: true,
+    subServices: [
+      {
+        id: "pack-all-inclusive-sleepy-services",
+        twoPractitionersEligible: false,
+        label: "All Inclusive Sleepy Services",
+        keepLabelCase: true,
+        duration: "1h30",
+        durationMinutes: 90,
+        price: 169000,
+      },
+      {
+        id: "pack-magic-vip-rituel-repair-and-reset",
+        twoPractitionersEligible: false,
+        label: "Magic VIP Rituel Repair and Reset",
+        keepLabelCase: true,
+        duration: "3h10",
+        durationMinutes: 190,
+        price: 140000,
+      },
+      {
+        id: "pack-pure-delice",
+        twoPractitionersEligible: false,
+        label: "Pure Délice",
+        keepLabelCase: true,
+        duration: "2h10",
+        durationMinutes: 130,
+        price: 90000,
+      },
+      {
+        id: "pack-sleepy-head-spa",
+        twoPractitionersEligible: false,
+        label: "Sleepy Head Spa",
+        keepLabelCase: true,
+        duration: "1h10",
+        durationMinutes: 70,
+        price: 84000,
       },
     ],
   },

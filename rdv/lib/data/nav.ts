@@ -7,7 +7,6 @@ export const navLinks: NavLink[] = [
   { label: "Accueil", href: "/" },
   { label: "Nos services", href: "/services" },
   { label: "Grille tarifaire", href: "/tarifs" },
-  { label: "Abonnements", href: "/abonnement" },
 ];
 
 export const bookingLink: NavLink = { label: "Prendre rendez-vous", href: "/rdv" };

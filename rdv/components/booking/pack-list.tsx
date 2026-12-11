@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { formatDurationMinutes, formatPrice } from "@/lib/booking/format";
-import { getPackIndividualTotal, getPackPrestations, getPackPrice, packs, type Pack } from "@/lib/data/packs";
+import { formatPrice } from "@/lib/booking/format";
+import { getPackPrice, packs, type Pack } from "@/lib/data/packs";
 import { ExpandChevron } from "@/components/booking/expand-chevron";
 import { cn } from "@/lib/utils";
 
@@ -18,9 +18,9 @@ export function isPackFullySelected(pack: Pack, selectedSubServiceIds: Set<strin
 
 /** The "Packs" category of the services step: picking a Pack just selects all of its prestations
  *  for the active person — buildCartItems (lib/booking/cart) then bills them together at the
- *  Pack's discounted price, paid with the rest of the booking.
- *  Each card is collapsed to a one-line header by default; expanding it reveals the description
- *  and prestations below, without moving the header (so "Sélectionner" stays put). */
+ *  Pack's price, paid with the rest of the booking.
+ *  Each card is collapsed to a one-line header by default; expanding it reveals what the session
+ *  includes below, without moving the header (so "Sélectionner" stays put). */
 export function PackList({ selectedSubServiceIds, onTogglePack }: PackListProps) {
   const [openPackIds, setOpenPackIds] = useState<Set<string>>(() => new Set());
 
@@ -39,8 +39,6 @@ export function PackList({ selectedSubServiceIds, onTogglePack }: PackListProps)
         {packs.map((pack) => {
           const selected = isPackFullySelected(pack, selectedSubServiceIds);
           const open = openPackIds.has(pack.id);
-          const prestations = getPackPrestations(pack);
-          const totalMinutes = prestations.reduce((sum, prestation) => sum + prestation.durationMinutes, 0);
           const bodyId = `pack-${pack.id}-details`;
           return (
             <li
@@ -63,20 +61,12 @@ export function PackList({ selectedSubServiceIds, onTogglePack }: PackListProps)
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[17px] leading-tight font-bold text-[var(--color-gray-800)]">{pack.label}</span>
-                    <span className="mt-0.5 block text-[14px] text-[var(--color-gray-400)]">
-                      {prestations.length} prestations · {formatDurationMinutes(totalMinutes)}
-                    </span>
                   </span>
                 </button>
 
                 <div className="flex items-center gap-2 @xl:shrink-0 @xl:gap-3">
-                  <p className="mr-auto flex flex-col whitespace-nowrap @xl:mr-0 @xl:min-w-[7.5rem] @xl:items-end">
-                    <span className="text-[17px] leading-tight font-bold text-[var(--color-gray-800)]">
-                      {formatPrice(getPackPrice(pack))}
-                    </span>
-                    <span className="text-[14px] text-[var(--color-gray-400)] line-through">
-                      {formatPrice(getPackIndividualTotal(pack))}
-                    </span>
+                  <p className="mr-auto whitespace-nowrap text-[17px] leading-tight font-bold text-[var(--color-gray-800)] @xl:mr-0 @xl:min-w-[7.5rem] @xl:text-right">
+                    {formatPrice(getPackPrice(pack))}
                   </p>
                   <button
                     type="button"
@@ -104,14 +94,11 @@ export function PackList({ selectedSubServiceIds, onTogglePack }: PackListProps)
 
               {open && (
                 <div id={bodyId} className="border-t border-[var(--color-gray-200)] px-3 py-4 @md:px-4">
-                  <p className="text-[15px] text-[var(--color-gray-500)]">{pack.description}</p>
-                  <ul className="mt-3 flex flex-col gap-1.5">
-                    {prestations.map((prestation) => (
-                      <li key={prestation.id} className="flex items-start gap-2 text-[15px] text-[var(--color-gray-600)]">
+                  <ul className="flex flex-col gap-1.5">
+                    {pack.contents.map((item) => (
+                      <li key={item} className="flex items-start gap-2 text-[15px] text-[var(--color-gray-600)]">
                         <span className="mt-[8px] size-1.5 shrink-0 rounded-full bg-[var(--brand-taupe-muted)]/50" />
-                        <span>
-                          {prestation.label} <span className="text-[var(--color-gray-400)]">· {prestation.duration}</span>
-                        </span>
+                        <span>{item}</span>
                       </li>
                     ))}
                   </ul>

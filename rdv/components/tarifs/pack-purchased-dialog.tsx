@@ -31,7 +31,7 @@ export function PackPurchasedDialog({ open, packLabel, onClose }: PackPurchasedD
         </span>
         <div className="pr-6">
           <h2 id="pack-purchased-title" className="text-[21px] font-bold text-[var(--color-gray-900)]">
-            {packLabel} ajouté à votre compte !
+            Pack {packLabel} ajouté à votre compte !
           </h2>
           <p className="mt-1 text-[17px] text-[var(--color-gray-600)]">
             Il ne vous reste plus qu&apos;à prendre rendez-vous pour en profiter.

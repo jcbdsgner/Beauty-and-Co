@@ -12,9 +12,7 @@ const dateFormatter = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: 
 
 function PackPurchaseCard({ purchase, pack }: { purchase: PackPurchase; pack: Pack }) {
   const prestations = getPackPrestations(pack);
-  const remaining = prestations.filter((prestation) => !purchase.redeemedPrestationIds.includes(prestation.id));
-  const redeemed = prestations.filter((prestation) => purchase.redeemedPrestationIds.includes(prestation.id));
-  const fullyUsed = remaining.length === 0;
+  const fullyUsed = prestations.every((prestation) => purchase.redeemedPrestationIds.includes(prestation.id));
 
   return (
     <div
@@ -39,43 +37,19 @@ function PackPurchaseCard({ purchase, pack }: { purchase: PackPurchase; pack: Pa
             fullyUsed ? "bg-[var(--color-gray-100)] text-[var(--color-gray-500)]" : "bg-green-50 text-green-700",
           )}
         >
-          {fullyUsed
-            ? "Entièrement utilisé"
-            : `${remaining.length} prestation${remaining.length > 1 ? "s" : ""} restante${remaining.length > 1 ? "s" : ""}`}
+          {fullyUsed ? "Utilisé" : "À utiliser"}
         </span>
       </div>
 
-      <div className="grid gap-4 border-t border-[var(--color-gray-100)] pt-4 sm:grid-cols-2">
-        <div>
-          <p className="text-[14px] font-bold text-[var(--color-gray-500)]">À prendre</p>
-          {remaining.length === 0 ? (
-            <p className="mt-2 text-[15px] text-[var(--color-gray-400)]">Toutes les prestations ont été utilisées.</p>
-          ) : (
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {remaining.map((prestation) => (
-                <li key={prestation.id} className="flex items-center gap-2 text-[15px] text-[var(--color-gray-800)]">
-                  <span className="size-1.5 shrink-0 rounded-full bg-[var(--brand-taupe-muted)]" />
-                  {prestation.label}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div>
-          <p className="text-[14px] font-bold text-[var(--color-gray-500)]">Déjà utilisées</p>
-          {redeemed.length === 0 ? (
-            <p className="mt-2 text-[15px] text-[var(--color-gray-400)]">Aucune pour l&apos;instant.</p>
-          ) : (
-            <ul className="mt-2 flex flex-col gap-1.5">
-              {redeemed.map((prestation) => (
-                <li key={prestation.id} className="flex items-center gap-2 text-[15px] text-[var(--color-gray-400)]">
-                  <Image src="/images/rdv/icon-check.svg" alt="" width={13} height={13} className="shrink-0 opacity-60" />
-                  {prestation.label}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+      <div className="border-t border-[var(--color-gray-100)] pt-4">
+        <ul className="flex flex-col gap-1.5">
+          {pack.contents.map((item) => (
+            <li key={item} className="flex items-start gap-2 text-[15px] text-[var(--color-gray-800)]">
+              <span className="mt-[8px] size-1.5 shrink-0 rounded-full bg-[var(--brand-taupe-muted)]" />
+              {item}
+            </li>
+          ))}
+        </ul>
       </div>
 
       {!fullyUsed && (
@@ -97,7 +71,7 @@ export function MesPacksList() {
       <div className="rounded-2xl border border-dashed border-[var(--color-gray-200)] bg-white p-10 text-center">
         <p className="text-[19px] font-bold text-[var(--color-gray-900)]">Vous n&apos;avez pas encore de Pack</p>
         <p className="mt-2 text-[16px] text-[var(--text-secondary)]">Découvrez nos Packs pour en acheter un.</p>
-        <Button href="/abonnement#packs" className="mt-6">
+        <Button href="/#packs" className="mt-6">
           Voir les Packs
         </Button>
       </div>

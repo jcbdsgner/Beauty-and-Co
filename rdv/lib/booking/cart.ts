@@ -1,8 +1,7 @@
-import { bookingServices } from "@/lib/data/booking-services";
+import { bookingServices, prestationLabel } from "@/lib/data/booking-services";
 import { getPackPrice, packs } from "@/lib/data/packs";
 import { answerKey, choiceLabelsFor, type QuestionAnswers } from "@/lib/booking/questions";
 import type { CartItem, PackGroupInfo, PersonTab } from "@/lib/booking/types";
-import { toSentenceCase } from "@/lib/utils";
 
 /** Maps each person's id to the set of subService ids they've selected. */
 export type Selections = Record<string, Set<string>>;
@@ -60,7 +59,7 @@ export function buildCartItems(
           categoryId: service.id,
           categoryLabel: service.label,
           subServiceId: sub.id,
-          label: toSentenceCase(sub.label),
+          label: prestationLabel(sub),
           price: coverageSource ? 0 : packGroup ? (isFirstPricedInGroup ? packGroup.groupPrice : 0) : sub.price,
           originalPrice: sub.price,
           duration: sub.duration,
@@ -77,10 +76,10 @@ export function buildCartItems(
   return items;
 }
 
-// Soin du visage, épilation, spa and head spa (a Coiffure subcategory) are only performed at
+// Soin du visage, épilation, spa, head spa (a Coiffure subcategory) and the Packs are only performed at
 // Almadies — Sea Plaza has no room for them. Head spa has no category of its own, so it's
 // matched by subcategory instead.
-const ALMADIES_ONLY_CATEGORY_IDS = new Set(["soin-du-visage", "epilation", "spa"]);
+const ALMADIES_ONLY_CATEGORY_IDS = new Set(["soin-du-visage", "epilation", "spa", "packs-seances"]);
 const HEAD_SPA_SUB_SERVICE_IDS = new Set(
   bookingServices
     .flatMap((service) => service.subServices)

@@ -32,7 +32,7 @@ export function PacksSection({ className = "py-12 sm:py-14", size = "md" }: { cl
   return (
     <section id="packs" className={`scroll-mt-24 bg-[rgba(237,220,218,0.25)] px-4 ${className}`}>
       <SectionHeading title="Packs" size={size}>
-        Plusieurs soins, 20&nbsp;% moins chers, payés une fois et réservés quand vous voulez.
+        Des rituels complets en une séance, payés une fois et réservés quand vous voulez.
       </SectionHeading>
       <div className="mx-auto mt-10 grid max-w-[1280px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {packs.map((pack) => (

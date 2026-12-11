@@ -1,58 +1,77 @@
-import { bookingServices } from "@/lib/data/booking-services";
-import { toSentenceCase } from "@/lib/utils";
+import { bookingServices, prestationLabel } from "@/lib/data/booking-services";
 
 export type Pack = {
   id: string;
   label: string;
+  /** Poster de la vidéo, et vignette dans la réservation et « Mes Packs ». */
   image: string;
-  /** Vidéo de fond en boucle pour la card, en remplacement de `image` — `image` reste le poster/fallback. */
+  /** Vidéo de fond en boucle pour la card — `image` reste le poster/fallback. */
   video?: string;
-  description: string;
-  /** Ids de BookingSubService, résolus dans bookingServices à l'affichage — jamais dupliqués ici. */
+  /** Prix fixe du Pack, en FCFA. */
+  price: number;
+  durationMinutes: number;
+  /** Ce que comprend la séance, dans l'ordre. */
+  contents: string[];
+  /** Ids de BookingSubService (catégorie « packs-seances »), résolus dans bookingServices — une seule séance par Pack. */
   prestationIds: string[];
 };
 
 export const packs: Pack[] = [
   {
-    id: "eclat-express",
-    label: "Pack Éclat Express",
-    image: "/images/accueil/abonnement-soin.jpg",
-    description: "Brushing, vernis et sourcils nets pour un look soigné en un seul passage.",
-    prestationIds: [
-      "coiffure-shampoing-brushing-shampoing-inclus-et-obligatoire",
-      "manucure-pedicure-vernis-simple-mains-classique-et-halal",
-      "epilation-epilation-sourcils",
+    id: "all-inclusive-sleepy-services",
+    label: "All Inclusive Sleepy Services",
+    image: "/images/packs/all-inclusive-sleepy-poster.jpg",
+    video: "/videos/packs/all-inclusive-sleepy.mp4",
+    price: 169000,
+    durationMinutes: 90,
+    contents: [
+      "Sleepy Manucure",
+      "Sleepy Pédicure",
+      "Sleepy Soin du visage",
+      "Le tout en 90 minutes, dans notre salle de relaxation",
     ],
+    prestationIds: ["pack-all-inclusive-sleepy-services"],
   },
   {
-    id: "cocooning-duo",
-    label: "Pack Cocooning Duo",
-    image: "/images/accueil/forfait-detente-spa-poster.jpg",
-    video: "/videos/forfait-detente-spa.mp4",
-    description: "Soin du dos et réflexologie : une vraie parenthèse détente.",
-    prestationIds: ["spa-soin-du-dos", "spa-reflexology"],
+    id: "magic-vip-rituel-repair-and-reset",
+    label: "Magic VIP Rituel Repair and Reset",
+    image: "/images/packs/magic-vip-poster.jpg",
+    video: "/videos/packs/magic-vip.mp4",
+    price: 140000,
+    durationMinutes: 190,
+    contents: [
+      "Gommage corporel au café",
+      "Enveloppement aux algues",
+      "20 minutes de hammam",
+      "Massage relaxant de 60 minutes",
+      "Mini soin du visage de 50 minutes avec massage facial",
+    ],
+    prestationIds: ["pack-magic-vip-rituel-repair-and-reset"],
   },
   {
-    id: "beaute-des-mains",
-    label: "Pack Beauté des Mains",
-    image: "/images/accueil/gallery-4.png",
-    description: "Manucure, pédicure et remplissage gel pour des mains et pieds impeccables.",
-    prestationIds: [
-      "manucure-pedicure-manucure-spa-express",
-      "manucure-pedicure-pedicure-me-spa",
-      "onglerie-remplissage-gel",
-    ],
+    id: "pure-delice",
+    label: "Pure Délice",
+    image: "/images/packs/pure-delice-poster.jpg",
+    video: "/videos/packs/pure-delice.mp4",
+    price: 90000,
+    durationMinutes: 130,
+    contents: ["Gommage au savon noir", "20 minutes de hammam", "Massage relaxant de 50 minutes"],
+    prestationIds: ["pack-pure-delice"],
   },
   {
-    id: "glow-total",
-    label: "Pack Glow Total",
-    image: "/images/accueil/gallery-3.png",
-    description: "Facial éclat, épilation complète et manucure russe pour un glow total.",
-    prestationIds: [
-      "soin-du-visage-glow-me-facial",
-      "epilation-pack-epilations-completes",
-      "manucure-pedicure-manucure-russe-sans-vernis-sans-gel",
+    id: "sleepy-head-spa",
+    label: "Sleepy Head Spa",
+    image: "/images/packs/sleepy-head-spa-poster.jpg",
+    video: "/videos/packs/sleepy-head-spa.mp4",
+    price: 84000,
+    durationMinutes: 70,
+    contents: [
+      "Gommage du cuir chevelu",
+      "Shampoing apaisant spécifique",
+      "Masque hydratant profond",
+      "Rinçage à l'eau de rose et aux huiles aromatiques",
     ],
+    prestationIds: ["pack-sleepy-head-spa"],
   },
 ];
 
@@ -75,7 +94,7 @@ export function getPackPrestations(pack: Pack): PackPrestation[] {
       if (!pack.prestationIds.includes(sub.id)) continue;
       prestations.push({
         id: sub.id,
-        label: toSentenceCase(sub.label),
+        label: prestationLabel(sub),
         categoryId: category.id,
         categoryLabel: category.label,
         price: sub.price,
@@ -88,12 +107,7 @@ export function getPackPrestations(pack: Pack): PackPrestation[] {
   return prestations;
 }
 
-/** Somme des prix des prestations incluses, prises séparément. */
-export function getPackIndividualTotal(pack: Pack): number {
-  return getPackPrestations(pack).reduce((sum, prestation) => sum + prestation.price, 0);
-}
-
-/** Prix packagé du Pack : 20% moins cher que la somme des prestations individuelles, arrondi. */
+/** Prix du Pack, fixé par le salon. */
 export function getPackPrice(pack: Pack): number {
-  return Math.round((getPackIndividualTotal(pack) * 0.8) / 500) * 500;
+  return pack.price;
 }

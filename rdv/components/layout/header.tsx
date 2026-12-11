@@ -18,7 +18,6 @@ export function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const isTarifs = pathname === "/tarifs";
-  const isAbonnement = pathname.startsWith("/abonnement");
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const account = useAccount();
@@ -59,15 +58,6 @@ export function Header() {
           >
             Grille tarifaire
             {isTarifs && (
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--core-brand-color,var(--core-brand-color))]" />
-            )}
-          </Link>
-          <Link
-            href="/abonnement"
-            className={cn(navLinkClassName, "relative", isAbonnement && "text-[var(--core-brand-color,var(--core-brand-color))]")}
-          >
-            Abonnements
-            {isAbonnement && (
               <span className="absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-[var(--core-brand-color,var(--core-brand-color))]" />
             )}
           </Link>
@@ -159,16 +149,6 @@ export function Header() {
             )}
           >
             Grille tarifaire
-          </Link>
-          <Link
-            href="/abonnement"
-            onClick={() => setMenuOpen(false)}
-            className={cn(
-              "rounded-lg px-2 py-3 font-[family-name:var(--font-nav)] text-[19px]",
-              isAbonnement ? "text-[var(--core-brand-color,var(--core-brand-color))]" : "text-[var(--on-core-brand-color)]",
-            )}
-          >
-            Abonnements
           </Link>
 
           <button

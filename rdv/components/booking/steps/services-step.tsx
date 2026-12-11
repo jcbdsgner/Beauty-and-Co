@@ -7,7 +7,7 @@ import { CategoryTiles, type CategoryTile } from "@/components/booking/category-
 import { isPackFullySelected, PackList } from "@/components/booking/pack-list";
 import { PersonToggle } from "@/components/booking/person-toggle";
 import { StepFooter } from "@/components/booking/steps/step-footer";
-import { bookingServices, type BookingService, type BookingSubService } from "@/lib/data/booking-services";
+import { bookingServices, prestationLabel, type BookingService, type BookingSubService } from "@/lib/data/booking-services";
 import { formatPrice } from "@/lib/booking/format";
 import { packs, type Pack } from "@/lib/data/packs";
 import type { PrestationCoverage, Selections } from "@/lib/booking/cart";
@@ -19,7 +19,7 @@ import {
   type QuestionAnswers,
 } from "@/lib/booking/questions";
 import type { PersonTab } from "@/lib/booking/types";
-import { cn, toSentenceCase } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 // Not a real BookingService: a pseudo-category listing the Packs, shown first to adults (every
 // Pack bundles adult-only prestations) — see PackList.
@@ -65,7 +65,7 @@ function nextSuggestions(
 
   for (const category of bookingServices) {
     if (next.length >= max) break;
-    if (coveredCategoryIds.has(category.id)) continue;
+    if (category.packOnly || coveredCategoryIds.has(category.id)) continue;
 
     const eligiblePeople = people.filter((person) => categoryAppliesToPerson(category, person));
     if (eligiblePeople.length === 0) continue;
@@ -148,7 +148,7 @@ export function ServicesStep({
     () =>
       activePerson?.type === "child"
         ? bookingServices.filter((service) => service.forChildren)
-        : bookingServices.filter((service) => !service.forChildren),
+        : bookingServices.filter((service) => !service.forChildren && !service.packOnly),
     [activePerson],
   );
 
@@ -496,8 +496,8 @@ export function ServicesStep({
                     />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[15px] font-bold text-[var(--color-gray-800)]" title={toSentenceCase(sub.label)}>
-                      {toSentenceCase(sub.label)}
+                    <p className="truncate text-[15px] font-bold text-[var(--color-gray-800)]" title={prestationLabel(sub)}>
+                      {prestationLabel(sub)}
                     </p>
                     <p className="text-[13px] font-[500] text-[var(--color-gray-800)]">
                       {sub.duration} · {formatPrice(sub.price)}

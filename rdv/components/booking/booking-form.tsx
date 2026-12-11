@@ -20,7 +20,7 @@ import { buildPersonTabs, contactPeopleFor } from "@/lib/booking/people";
 import { DEPOSIT_AMOUNT, formatPrice } from "@/lib/booking/format";
 import { answerKey, needsSalonExtensions, type QuestionAnswers } from "@/lib/booking/questions";
 import { bookingLocations } from "@/lib/data/booking-locations";
-import { bookingServices } from "@/lib/data/booking-services";
+import { bookingServices, prestationLabel } from "@/lib/data/booking-services";
 import { loginLink } from "@/lib/data/nav";
 import { getPackPrestations, packs } from "@/lib/data/packs";
 import { forfaits } from "@/lib/data/forfaits";
@@ -39,7 +39,7 @@ import {
   saveBookingDraft,
   type BookingDraftState,
 } from "@/lib/booking/persistence";
-import { cn, toSentenceCase } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 const stepNumbers: Record<BookingStepId, 1 | 2 | 3 | 4> = {
   services: 1,
@@ -124,7 +124,7 @@ export function BookingForm() {
           .filter(
             (sub) => forfait.prestationIds.includes(sub.id) && !abonnement.redeemedPrestationIds.includes(sub.id),
           )
-          .map((sub) => ({ id: sub.id, label: toSentenceCase(sub.label), categoryId: category.id, duration: sub.duration })),
+          .map((sub) => ({ id: sub.id, label: prestationLabel(sub), categoryId: category.id, duration: sub.duration })),
       );
       if (remainingPrestations.length === 0) return null;
       return { entryId: abonnement.id, source: "abonnement", sourceLabel: forfait.label, remainingPrestations };
