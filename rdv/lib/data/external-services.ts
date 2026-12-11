@@ -3,7 +3,7 @@ export type ExternalService = {
   title: string;
   description: string;
   cta: string;
-  /** TODO: remplacer par l'URL réelle une fois le site correspondant en ligne. */
+  /** URL du site correspondant — les `.example` restent à remplacer une fois ces sites en ligne. */
   href: string;
   icon: string;
 };
@@ -15,7 +15,7 @@ export const externalServices: ExternalService[] = [
     description:
       "Offrez un moment beauté avec une carte cadeau Beauty and Co, valable dans tous nos salons et sur l'ensemble de nos prestations.",
     cta: "Acheter une carte cadeau",
-    href: "https://carte-cadeau.beautyandco.example",
+    href: "https://giftcard.beautyandcoldn.com/",
     icon: "/images/accueil/service-spa.svg",
   },
   {

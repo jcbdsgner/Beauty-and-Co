@@ -7,12 +7,13 @@ import { PackPurchasedDialog } from "@/components/tarifs/pack-purchased-dialog";
 import { formatPrice } from "@/lib/booking/format";
 import { getPackPrice, type Pack } from "@/lib/data/packs";
 import { addPackPurchase } from "@/lib/packs/persistence";
+import { externalServices } from "@/lib/data/external-services";
+
+const giftCardHref = externalServices.find((service) => service.key === "carte-cadeau")!.href;
 
 /** Buying a Pack here — outside the booking flow — is paid immediately to register it, unlike
  *  choosing one mid-booking (paid together with that booking's confirmation instead). Offering
- *  it to someone else is a separate, external checkout — simulated here the same way the other
- *  not-yet-built external destinations are (see lib/data/external-services.ts): a placeholder
- *  `.example` link, since no real gifting backend exists yet. */
+ *  it to someone else happens on the gift card site (see lib/data/external-services.ts). */
 export function PackBuyButton({ pack }: { pack: Pack }) {
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [purchasedOpen, setPurchasedOpen] = useState(false);
@@ -36,7 +37,7 @@ export function PackBuyButton({ pack }: { pack: Pack }) {
           Acheter pour moi
         </Button>
         <Button
-          href={`https://offrir.beautyandco.example/packs/${pack.id}`}
+          href={giftCardHref}
           external
           variant="outline"
           className="w-full justify-center border-transparent bg-transparent py-2 text-[14px] text-[var(--color-gray-500)] shadow-none hover:bg-[#f5f5f5] hover:text-[var(--color-gray-700)]"
